@@ -256,6 +256,8 @@ class PipeWireGrabber:
         raise PortalError('capture_timeout', 'Timed out waiting for a frame from PipeWire stream')
       from gi.repository import GstVideo  # type: ignore
 
+import utils.transport
+import utils.session
       caps = sample.get_caps()
       if caps is None or not caps.is_fixed():
         raise PortalError('capture_error', 'Invalid PipeWire frame caps')
